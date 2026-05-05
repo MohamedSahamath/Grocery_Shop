@@ -1,0 +1,286 @@
+-- =========================================
+-- DATABASE CREATION
+-- =========================================
+CREATE DATABASE IF NOT EXISTS sfa_food_shop_db;
+USE sfa_food_shop_db;
+
+-- =========================================
+-- 1. ADMIN TABLE
+-- =========================================
+CREATE TABLE admin (
+    admin_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE
+);
+
+-- Default admin account
+INSERT INTO admin (full_name, username, password, phone_number)
+VALUES ('System Admin', 'admin', 'admin123', '0770000000');
+
+-- =========================================
+-- 2. PENDING EMPLOYEE REQUEST TABLE
+-- Used for signup requests before admin approval
+-- =========================================
+CREATE TABLE pending_employee_request (
+    request_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    job_role VARCHAR(30) NOT NULL,
+    address VARCHAR(200) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    request_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    CONSTRAINT chk_pending_role
+    CHECK (job_role IN ('Cashier', 'Supplier Manager'))
+);
+
+-- =========================================
+-- 3. EMPLOYEE TABLE
+-- Stores approved employees only
+-- =========================================
+CREATE TABLE employee (
+    employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    job_role VARCHAR(30) NOT NULL,
+    address VARCHAR(200) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    salary DECIMAL(10,2) NOT NULL,
+    last_salary_credited_date DATE NULL,
+    is_salary_credited BOOLEAN DEFAULT FALSE,
+
+    CONSTRAINT chk_employee_role
+    CHECK (job_role IN ('Cashier', 'Supplier Manager')),
+
+    CONSTRAINT chk_employee_salary
+    CHECK (salary >= 0)
+);
+
+-- =========================================
+-- 4. SALARY PAYMENT TABLE
+-- Stores each salary payment history
+-- =========================================
+CREATE TABLE salary_payment (
+    salary_payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_id INT NOT NULL,
+    payment_date DATE NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    payment_month VARCHAR(20) NOT NULL,
+    payment_year INT NOT NULL,
+
+    CONSTRAINT fk_salary_employee
+    FOREIGN KEY (employee_id) REFERENCES employee(employee_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+
+    CONSTRAINT chk_salary_amount
+    CHECK (amount >= 0)
+);
+
+-- =========================================
+-- 5. SUPPLIER TABLE
+-- =========================================
+CREATE TABLE supplier (
+    supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+    supplier_name VARCHAR(100) NOT NULL,
+    address VARCHAR(200) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE
+);
+
+-- =========================================
+-- 6. PRODUCT TABLE
+-- =========================================
+CREATE TABLE product (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100) NOT NULL,
+    supplier_id INT NOT NULL,
+    buying_price DECIMAL(10,2) NOT NULL,
+    selling_price DECIMAL(10,2) NOT NULL,
+    quantity INT NOT NULL,
+    buying_date DATE NOT NULL,
+
+    CONSTRAINT fk_product_supplier
+    FOREIGN KEY (supplier_id) REFERENCES supplier(supplier_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE,
+
+    CONSTRAINT chk_buying_price
+    CHECK (buying_price >= 0),
+
+    CONSTRAINT chk_selling_price
+    CHECK (selling_price >= 0),
+
+    CONSTRAINT chk_product_quantity
+    CHECK (quantity >= 0),
+
+    CONSTRAINT chk_price_logic
+    CHECK (selling_price >= buying_price)
+);
+
+-- =========================================
+-- 7. CUSTOMER TABLE
+-- =========================================
+CREATE TABLE customer (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name VARCHAR(100) NOT NULL,
+    address VARCHAR(200) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL UNIQUE
+);
+
+-- =========================================
+-- 8. ORDERS TABLE
+-- One record = one bill/order
+-- =========================================
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10,2) NOT NULL,
+
+    CONSTRAINT fk_orders_customer
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE,
+
+    CONSTRAINT chk_order_total
+    CHECK (total_amount >= 0)
+);
+
+-- =========================================
+-- 9. ORDER ITEM TABLE
+-- One order can have many items
+-- =========================================
+CREATE TABLE order_item (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    line_total DECIMAL(10,2) NOT NULL,
+
+    CONSTRAINT fk_order_item_order
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+
+    CONSTRAINT fk_order_item_product
+    FOREIGN KEY (product_id) REFERENCES product(product_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE,
+
+    CONSTRAINT chk_order_item_qty
+    CHECK (quantity > 0),
+
+    CONSTRAINT chk_order_item_unit_price
+    CHECK (unit_price >= 0),
+
+    CONSTRAINT chk_order_item_total
+    CHECK (line_total >= 0)
+);
+
+-- =========================================
+-- 10. MONTHLY EXPENSE TABLE
+-- =========================================
+CREATE TABLE monthly_expense (
+    expense_id INT PRIMARY KEY AUTO_INCREMENT,
+    expense_month VARCHAR(20) NOT NULL,
+    expense_year INT NOT NULL,
+    rent DECIMAL(10,2) NOT NULL DEFAULT 20000.00,
+    other_expense DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_salary_paid DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    product_purchase_expense DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_expense DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+
+    CONSTRAINT uq_monthly_expense UNIQUE (expense_month, expense_year),
+
+    CONSTRAINT chk_rent
+    CHECK (rent >= 0),
+
+    CONSTRAINT chk_other_expense
+    CHECK (other_expense >= 0),
+
+    CONSTRAINT chk_total_salary_paid
+    CHECK (total_salary_paid >= 0),
+
+    CONSTRAINT chk_product_purchase_expense
+    CHECK (product_purchase_expense >= 0),
+
+    CONSTRAINT chk_total_expense
+    CHECK (total_expense >= 0)
+);
+
+-- =========================================
+-- 11. MONTHLY INCOME TABLE
+-- =========================================
+CREATE TABLE monthly_income (
+    income_id INT PRIMARY KEY AUTO_INCREMENT,
+    income_month VARCHAR(20) NOT NULL,
+    income_year INT NOT NULL,
+    total_income DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+
+    CONSTRAINT uq_monthly_income UNIQUE (income_month, income_year),
+
+    CONSTRAINT chk_total_income
+    CHECK (total_income >= 0)
+);
+
+-- =========================================
+-- 12. MONTHLY PROFIT TABLE
+-- =========================================
+CREATE TABLE monthly_profit (
+    profit_id INT PRIMARY KEY AUTO_INCREMENT,
+    profit_month VARCHAR(20) NOT NULL,
+    profit_year INT NOT NULL,
+    total_income DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    total_expense DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    profit_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+
+    CONSTRAINT uq_monthly_profit UNIQUE (profit_month, profit_year)
+);
+
+-- =========================================
+-- SAMPLE SUPPLIERS
+-- =========================================
+INSERT INTO supplier (supplier_name, address, phone_number) VALUES
+('ABC Suppliers', 'Colombo', '0711111111'),
+('Fresh Lanka Distributors', 'Kandy', '0722222222'),
+('City Wholesale', 'Batticaloa', '0733333333');
+
+-- =========================================
+-- SAMPLE PRODUCTS
+-- =========================================
+INSERT INTO product (product_name, supplier_id, buying_price, selling_price, quantity, buying_date) VALUES
+('Rice 1KG', 1, 180.00, 220.00, 100, '2026-03-01'),
+('Sugar 1KG', 1, 150.00, 190.00, 80, '2026-03-01'),
+('Milk Powder 400G', 2, 850.00, 950.00, 50, '2026-03-02'),
+('Tea Packet 200G', 3, 300.00, 380.00, 60, '2026-03-03');
+
+-- =========================================
+-- SAMPLE CUSTOMERS
+-- =========================================
+INSERT INTO customer (customer_name, address, phone_number) VALUES
+('Sanga', 'Colombo', '0744444444'),
+('Mahela', 'Kandy', '0755555555');
+
+-- =========================================
+-- SAMPLE EMPLOYEES
+-- =========================================
+INSERT INTO employee (full_name, job_role, address, phone_number, username, password, salary, last_salary_credited_date, is_salary_credited) VALUES
+('Mathews', 'Cashier', 'Panadura', '0766666666', 'cashier1', '1234', 30000.00, NULL, FALSE),
+('Malinga', 'Supplier Manager', 'Galle', '0777777777', 'supplier1', '1234', 40000.00, NULL, FALSE);
+
+-- =========================================
+-- SAMPLE MONTHLY TABLE DATA
+-- =========================================
+INSERT INTO monthly_expense (expense_month, expense_year, rent, other_expense, total_salary_paid, product_purchase_expense, total_expense)
+VALUES ('March', 2026, 20000.00, 5000.00, 0.00, 0.00, 25000.00);
+
+INSERT INTO monthly_income (income_month, income_year, total_income)
+VALUES ('March', 2026, 0.00);
+
+INSERT INTO monthly_profit (profit_month, profit_year, total_income, total_expense, profit_amount)
+VALUES ('March', 2026, 0.00, 25000.00, -25000.00);

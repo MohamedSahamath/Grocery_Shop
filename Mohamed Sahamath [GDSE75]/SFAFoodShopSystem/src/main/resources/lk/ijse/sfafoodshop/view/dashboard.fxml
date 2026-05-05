@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.sfafoodshop.controller.DashboardController">
+    <top>
+        <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f2f2f2;">
+            <children>
+                <VBox spacing="4">
+                    <children>
+                        <Label text="SFA Food Shop Dashboard" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                        <HBox spacing="16">
+                            <children>
+                                <Label fx:id="lblWelcome"/>
+                                <Label fx:id="lblRole"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Logout" onAction="#onLogout"/>
+            </children>
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tabEmployees" text="Employees">
+                    <content>
+                        <ScrollPane fitToWidth="true" fitToHeight="true">
+                            <content>
+                                <VBox spacing="12">
+                                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                                    <children>
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label text="Pending Employee Requests" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                                <Pane HBox.hgrow="ALWAYS"/>
+                                                <Button text="Refresh" onAction="#onRefreshEmployees"/>
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="tblPending" prefHeight="180">
+                                            <columns>
+                                                <TableColumn fx:id="colPendingId" text="Request ID"/>
+                                                <TableColumn fx:id="colPendingName" text="Name"/>
+                                                <TableColumn fx:id="colPendingRole" text="Role"/>
+                                                <TableColumn fx:id="colPendingPhone" text="Phone"/>
+                                                <TableColumn fx:id="colPendingUsername" text="Username"/>
+                                            </columns>
+                                        </TableView>
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Button text="Approve" prefWidth="100" onAction="#onApproveRequest"/>
+                                                <Button text="Deny" prefWidth="100" onAction="#onDenyRequest"/>
+                                            </children>
+                                        </HBox>
+
+                                        <Separator/>
+
+                                        <Label text="Employee Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                        <HBox spacing="10" alignment="CENTER_LEFT">
+                                            <children>
+                                                <TextField fx:id="txtEmployeeSearch" promptText="Search by ID / Name / Phone" prefWidth="300"/>
+                                                <Button text="Search" prefWidth="90" onAction="#onSearchEmployee"/>
+                                                <Button text="Clear Form" prefWidth="110" onAction="#onClearEmployee"/>
+                                                <Button text="Update" prefWidth="100" onAction="#onUpdateEmployee"/>
+                                                <Button text="Delete" prefWidth="100" onAction="#onDeleteEmployee"/>
+                                                <Button text="Refresh" prefWidth="100" onAction="#onRefreshEmployees"/>
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="tblEmployees" prefHeight="220" editable="true">
+                                            <columns>
+                                                <TableColumn fx:id="colEmployeeId" text="ID"/>
+                                                <TableColumn fx:id="colEmployeeName" text="Name"/>
+                                                <TableColumn fx:id="colEmployeeRole" text="Role"/>
+                                                <TableColumn fx:id="colEmployeePhone" text="Phone"/>
+                                                <TableColumn fx:id="colEmployeeSalary" text="Salary"/>
+                                                <TableColumn fx:id="colEmployeeLastCredit" text="Last Salary Date"/>
+                                                <TableColumn fx:id="colEmployeeCredit" text="Credit Salary"/>
+                                            </columns>
+                                        </TableView>
+
+                                        <GridPane hgap="14" vgap="12">
+                                            <columnConstraints>
+                                                <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                <ColumnConstraints minWidth="220" prefWidth="280" hgrow="ALWAYS"/>
+                                                <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                <ColumnConstraints minWidth="220" prefWidth="280" hgrow="ALWAYS"/>
+                                            </columnConstraints>
+                                            <children>
+                                                <Label text="ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                                <TextField fx:id="txtEmployeeId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                                <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                                <TextField fx:id="txtEmployeeName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                                <Label text="Role" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                                <ComboBox fx:id="cmbEmployeeRole" prefWidth="240" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                                <Label text="Phone" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                                <TextField fx:id="txtEmployeePhone" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                                <Label text="Address" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                                <TextArea fx:id="txtEmployeeAddress" prefRowCount="2" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                                <Label text="Username" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                                <TextField fx:id="txtEmployeeUsername" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                                <Label text="Password" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                                <PasswordField fx:id="txtEmployeePassword" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                                <Label text="Salary" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                                <TextField fx:id="txtEmployeeSalary" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabSuppliers" text="Suppliers">
+                    <content>
+                        <VBox spacing="12">
+                            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                            <children>
+                                <Label text="Supplier Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <TextField fx:id="txtSupplierSearch" promptText="Search by ID / Name / Phone" prefWidth="280"/>
+                                        <Button text="Search" prefWidth="90" onAction="#onSearchSupplier"/>
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="tblSuppliers" prefHeight="280">
+                                    <columns>
+                                        <TableColumn fx:id="colSupplierId" text="ID"/>
+                                        <TableColumn fx:id="colSupplierName" text="Supplier Name"/>
+                                        <TableColumn fx:id="colSupplierAddress" text="Address"/>
+                                        <TableColumn fx:id="colSupplierPhone" text="Phone"/>
+                                    </columns>
+                                </TableView>
+                                <GridPane hgap="14" vgap="12">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                        <ColumnConstraints minWidth="240" prefWidth="320" hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                        <ColumnConstraints minWidth="240" prefWidth="320" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtSupplierId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                        <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                        <TextField fx:id="txtSupplierName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                        <Label text="Address" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextArea fx:id="txtSupplierAddress" prefRowCount="2" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                        <Label text="Phone" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                        <TextField fx:id="txtSupplierPhone" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                    </children>
+                                </GridPane>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Button text="Save" prefWidth="100" onAction="#onSaveSupplier"/>
+                                        <Button text="Update" prefWidth="100" onAction="#onUpdateSupplier"/>
+                                        <Button text="Delete" prefWidth="100" onAction="#onDeleteSupplier"/>
+                                        <Button text="Clear" prefWidth="100" onAction="#onClearSupplier"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabProducts" text="Products">
+                    <content>
+                        <VBox spacing="12">
+                            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                            <children>
+                                <Label text="Product Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <TextField fx:id="txtProductSearch" promptText="Search by ID / Name / Supplier" prefWidth="280"/>
+                                        <Button text="Search" prefWidth="90" onAction="#onSearchProduct"/>
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="tblProducts" prefHeight="280">
+                                    <columns>
+                                        <TableColumn fx:id="colProductId" text="ID"/>
+                                        <TableColumn fx:id="colProductName" text="Product Name"/>
+                                        <TableColumn fx:id="colProductSupplier" text="Supplier"/>
+                                        <TableColumn fx:id="colProductBuy" text="Buying Price"/>
+                                        <TableColumn fx:id="colProductSell" text="Selling Price"/>
+                                        <TableColumn fx:id="colProductQty" text="Quantity"/>
+                                    </columns>
+                                </TableView>
+                                <GridPane hgap="14" vgap="12">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                        <ColumnConstraints minWidth="240" prefWidth="320" hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                        <ColumnConstraints minWidth="240" prefWidth="320" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtProductId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                        <Label text="Product Name" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                        <TextField fx:id="txtProductName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                        <Label text="Supplier" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <ComboBox fx:id="cmbProductSupplier" prefWidth="260" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                        <Label text="Buying Price" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                        <TextField fx:id="txtBuyingPrice" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                        <Label text="Selling Price" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtSellingPrice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                        <Label text="Quantity" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                        <TextField fx:id="txtProductQty" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                        <Label text="Buying Date" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <DatePicker fx:id="dpBuyingDate" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    </children>
+                                </GridPane>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Button text="Save / Merge" prefWidth="120" onAction="#onSaveProduct"/>
+                                        <Button text="Update" prefWidth="100" onAction="#onUpdateProduct"/>
+                                        <Button text="Delete" prefWidth="100" onAction="#onDeleteProduct"/>
+                                        <Button text="Clear" prefWidth="100" onAction="#onClearProduct"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabOrders" text="Orders">
+                    <content>
+                        <ScrollPane fitToWidth="true">
+                            <content>
+                                <VBox spacing="12">
+                                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                                    <children>
+                                        <Label text="Order Management" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                        <TitledPane text="Customer Details" expanded="true">
+                                            <content>
+                                                <GridPane hgap="14" vgap="12">
+                                                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                                                    <columnConstraints>
+                                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                        <ColumnConstraints minWidth="220" prefWidth="250" hgrow="ALWAYS"/>
+                                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                        <ColumnConstraints minWidth="220" prefWidth="250" hgrow="ALWAYS"/>
+                                                    </columnConstraints>
+                                                    <children>
+                                                        <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                                        <TextField fx:id="txtCustomerName" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                                        <Label text="Phone" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                                        <TextField fx:id="txtCustomerPhone" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                                        <Button text="Find Customer" prefWidth="120" onAction="#onFindCustomer" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                                                        <Label text="Address" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                                        <TextField fx:id="txtCustomerAddress" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                                                    </children>
+                                                </GridPane>
+                                            </content>
+                                        </TitledPane>
+                                        <TitledPane text="Product Details" expanded="true">
+                                            <content>
+                                                <GridPane hgap="14" vgap="12">
+                                                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                                                    <columnConstraints>
+                                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                        <ColumnConstraints minWidth="220" prefWidth="250" hgrow="ALWAYS"/>
+                                                        <ColumnConstraints minWidth="90" prefWidth="110"/>
+                                                        <ColumnConstraints minWidth="220" prefWidth="250" hgrow="ALWAYS"/>
+                                                    </columnConstraints>
+                                                    <children>
+                                                        <Label text="Product ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                                        <TextField fx:id="txtOrderProductId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                                        <Button text="Find Product" prefWidth="120" onAction="#onFindProductForOrder" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                                        <Label text="Product Name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                                        <TextField fx:id="txtOrderProductName" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                                        <Label text="Available Qty" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                                        <TextField fx:id="txtOrderAvailableQty" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                                        <Label text="Unit Price" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                                        <TextField fx:id="txtOrderUnitPrice" editable="false" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                                        <Label text="Order Qty" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                                        <TextField fx:id="txtOrderQuantity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                                        <Button text="Add To Bill" prefWidth="110" onAction="#onAddToBill" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                                        <Button text="Reset Product Entry" prefWidth="140" onAction="#onResetProductEntry" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                                    </children>
+                                                </GridPane>
+                                            </content>
+                                        </TitledPane>
+                                        <TableView fx:id="tblCart" prefHeight="220">
+                                            <columns>
+                                                <TableColumn fx:id="colCartProductId" text="Product ID"/>
+                                                <TableColumn fx:id="colCartProductName" text="Product Name"/>
+                                                <TableColumn fx:id="colCartQty" text="Qty"/>
+                                                <TableColumn fx:id="colCartUnit" text="Unit Price"/>
+                                                <TableColumn fx:id="colCartTotal" text="Line Total"/>
+                                            </columns>
+                                        </TableView>
+                                        <HBox spacing="12" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Button text="Remove Selected Item" prefWidth="150" onAction="#onRemoveCartItem"/>
+                                                <Label fx:id="lblGrandTotal" text="Grand Total: LKR 0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="12" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Button text="Generate Receipt &amp; Save Order" prefWidth="210" onAction="#onGenerateReceipt"/>
+                                                <Label fx:id="lblReceiptInfo" text="No receipt generated yet." wrapText="true"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabFinance" text="Finance">
+                    <content>
+                        <VBox spacing="12">
+                            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                            <children>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label text="Current Month Other Expense"/>
+                                        <TextField fx:id="txtOtherExpense" prefWidth="180"/>
+                                        <Button text="Save Other Expense" prefWidth="140" onAction="#onSaveOtherExpense"/>
+                                        <Button text="Refresh Finance" prefWidth="130" onAction="#onRefreshFinance"/>
+                                    </children>
+                                </HBox>
+                                <Label text="Expenses" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                <TableView fx:id="tblExpenses" prefHeight="180">
+                                    <columns>
+                                        <TableColumn fx:id="colExpenseMonth" text="Month"/>
+                                        <TableColumn fx:id="colExpenseYear" text="Year"/>
+                                        <TableColumn fx:id="colExpenseRent" text="Rent"/>
+                                        <TableColumn fx:id="colExpenseOther" text="Other"/>
+                                        <TableColumn fx:id="colExpenseSalary" text="Salary"/>
+                                        <TableColumn fx:id="colExpenseProduct" text="Product Cost"/>
+                                        <TableColumn fx:id="colExpenseTotal" text="Total Expense"/>
+                                    </columns>
+                                </TableView>
+                                <Label text="Income" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                <TableView fx:id="tblIncome" prefHeight="140">
+                                    <columns>
+                                        <TableColumn fx:id="colIncomeMonth" text="Month"/>
+                                        <TableColumn fx:id="colIncomeYear" text="Year"/>
+                                        <TableColumn fx:id="colIncomeTotal" text="Total Income"/>
+                                    </columns>
+                                </TableView>
+                                <Label text="Profit" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                                <TableView fx:id="tblProfit" prefHeight="140">
+                                    <columns>
+                                        <TableColumn fx:id="colProfitMonth" text="Month"/>
+                                        <TableColumn fx:id="colProfitYear" text="Year"/>
+                                        <TableColumn fx:id="colProfitIncome" text="Income"/>
+                                        <TableColumn fx:id="colProfitExpense" text="Expense"/>
+                                        <TableColumn fx:id="colProfitAmount" text="Profit"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

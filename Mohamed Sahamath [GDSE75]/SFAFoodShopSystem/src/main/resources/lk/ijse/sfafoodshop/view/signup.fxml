@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.sfafoodshop.controller.SignupController">
+    <center>
+        <VBox spacing="18" alignment="CENTER" prefWidth="620" prefHeight="620">
+            <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+            <children>
+                <Label text="Employee Signup" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                <GridPane hgap="14" vgap="14" maxWidth="500">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="140" halignment="RIGHT"/>
+                        <ColumnConstraints minWidth="260" prefWidth="320" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <children>
+                        <Label text="Full Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtFullName" promptText="Enter full name" prefWidth="320" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Role" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbRole" promptText="Select role" prefWidth="320" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Address" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtAddress" prefRowCount="3" wrapText="true" prefWidth="320" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Phone" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPhone" promptText="Enter phone number" prefWidth="320" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Username" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtUsername" promptText="Create username" prefWidth="320" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="Password" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <PasswordField fx:id="txtPassword" promptText="Create password" prefWidth="320" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+                <HBox spacing="12" alignment="CENTER">
+                    <children>
+                        <Button text="Accept Me" prefWidth="110" onAction="#onAcceptMe"/>
+                        <Button text="Back" prefWidth="80" onAction="#onBack"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
